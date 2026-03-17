@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <input id="num" placeholder="1 a 20">
+<button onclick="tentar()">Tentar</button>
+
+<p id="msg"></p>
+<p id="tent"></p>
+
+<script>
+
+let segredo = Math.floor(Math.random()*20)+1;
+let tentativas = 0;
+
+function tentar(){
+
+let n = Number(document.getElementById("num").value);
+tentativas++;
+
+let msg = document.getElementById("msg");
+let tent = document.getElementById("tent");
+
+if(n > segredo){
+  msg.innerHTML = "Muito alto";
+}
+else if(n < segredo){
+  msg.innerHTML = "Muito baixo";
+}
+else{
+  msg.innerHTML = "Acertou!";
+}
+
+tent.innerHTML = "Tentativas: " + tentativas;
+
+}
+
+</script>
+    
+</body>
+</html>

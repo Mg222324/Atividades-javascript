@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form onsubmit="validar(); return false;">
+
+Nome: <input id="nome"><br>
+<p id="erroNome"></p>
+
+Email: <input id="email"><br>
+<p id="erroEmail"></p>
+
+<button type="submit">Cadastrar</button>
+
+</form>
+
+<script>
+function validar() {
+
+let nome = document.getElementById("nome").value;
+let email = document.getElementById("email").value;
+
+let erroNome = document.getElementById("erroNome");
+let erroEmail = document.getElementById("erroEmail");
+
+erroNome.innerHTML = "";
+erroEmail.innerHTML = "";
+
+if (nome == "") {
+  erroNome.innerHTML = "Digite o nome";
+}
+
+if (email.indexOf("@") == -1) {
+  erroEmail.innerHTML = "Email inválido";
+}
+
+}
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<form onsubmit="validar(); return false;">
+
+Nome: <input id="nome"><br>
+<p id="e1"></p>
+
+Email: <input id="email"><br>
+<p id="e2"></p>
+
+Idade: <input id="idade" type="number"><br>
+<p id="e3"></p>
+
+Senha: <input id="senha" type="password"><br>
+<p id="e4"></p>
+
+Confirmar Senha: <input id="senha2" type="password"><br>
+<p id="e5"></p>
+
+<button type="submit">Cadastrar</button>
+
+</form>
+
+<p id="msg"></p>
+
+<script>
+
+function validar(){
+
+let nome = document.getElementById("nome").value;
+let email = document.getElementById("email").value;
+let idade = document.getElementById("idade").value;
+let senha = document.getElementById("senha").value;
+let senha2 = document.getElementById("senha2").value;
+
+document.getElementById("e1").innerHTML="";
+document.getElementById("e2").innerHTML="";
+document.getElementById("e3").innerHTML="";
+document.getElementById("e4").innerHTML="";
+document.getElementById("e5").innerHTML="";
+document.getElementById("msg").innerHTML="";
+
+let erro = false;
+
+if(nome==""){
+document.getElementById("e1").innerHTML="Digite o nome";
+erro=true;
+}
+
+if(email.indexOf("@")==-1){
+document.getElementById("e2").innerHTML="Email inválido";
+erro=true;
+}
+
+if(idade<18){
+document.getElementById("e3").innerHTML="Idade mínima 18";
+erro=true;
+}
+
+if(senha.length<8){
+document.getElementById("e4").innerHTML="Senha mínima 8 caracteres";
+erro=true;
+}
+
+if(senha!=senha2){
+document.getElementById("e5").innerHTML="Senhas diferentes";
+erro=true;
+}
+
+if(!erro){
+document.getElementById("msg").innerHTML="Cadastro realizado!";
+document.querySelector("form").reset();
+}
+
+}
+
+</script>
+
+</body>
+</html>

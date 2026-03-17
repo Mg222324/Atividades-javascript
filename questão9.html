@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <button onclick="votar(1)">Ana</button>
+<button onclick="votar(2)">Bruno</button>
+<button onclick="votar(3)">Carlos</button>
+
+<p>Ana: <span id="v1">0</span></p>
+<p>Bruno: <span id="v2">0</span></p>
+<p>Carlos: <span id="v3">0</span></p>
+
+<button onclick="resultado()">Ver quem está ganhando</button>
+
+<p id="ganhador"></p>
+
+<script>
+
+let a = 0;
+let b = 0;
+let c = 0;
+
+function votar(n){
+
+if(n==1){ a++; }
+if(n==2){ b++; }
+if(n==3){ c++; }
+
+document.getElementById("v1").innerHTML = a;
+document.getElementById("v2").innerHTML = b;
+document.getElementById("v3").innerHTML = c;
+
+}
+
+function resultado(){
+
+let g = document.getElementById("ganhador");
+
+if(a>b && a>c){
+  g.innerHTML = "Ana está ganhando";
+}
+else if(b>a && b>c){
+  g.innerHTML = "Bruno está ganhando";
+}
+else if(c>a && c>b){
+  g.innerHTML = "Carlos está ganhando";
+}
+else{
+  g.innerHTML = "Empate";
+}
+
+}
+
+</script>
+
+</body>
+</html>

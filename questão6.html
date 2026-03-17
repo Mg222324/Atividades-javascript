@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<input id="missao" placeholder="Digite a missão">
+<button onclick="adicionar()">Adicionar</button>
+
+<ul id="lista"></ul>
+
+<script>
+function adicionar() {
+
+let texto = document.getElementById("missao").value;
+let lista = document.getElementById("lista");
+
+let item = document.createElement("li");
+item.innerHTML = texto;
+
+item.onclick = function() {
+  item.style.textDecoration = "line-through";
+  item.style.color = "gray";
+}
+
+lista.appendChild(item);
+
+}
+</script>
+
+</body>
+</html>
